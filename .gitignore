@@ -1,0 +1,5 @@
+*.pdf
+!examples/**/*.example.pdf
+node_modules/
+__pycache__/
+.env
