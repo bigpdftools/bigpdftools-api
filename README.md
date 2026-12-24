@@ -159,20 +159,18 @@ The live list, with every option of every tool, is always at `GET /v1/tools`: a 
 sequenceDiagram
     participant App as Your app
     participant API as BigPDF API
-    App->>API: POST /v1/jobs (tool, params, files)
-    API-->>App: job { id, status }
-    alt small job
-        Note over App,API: ?wait=30 returns the finished job at once
-    else long job
-        App->>API: GET /v1/jobs/{id}?wait=30
-        API-->>App: job { status: "succeeded" }
-        API--)App: or a signed webhook: job.succeeded
+    App->>API: POST /v1/jobs with tool, params and files
+    API-->>App: Job id and status
+    opt Long jobs
+        App->>API: GET /v1/jobs/ID with wait=30
+        API-->>App: Status succeeded
+        API-->>App: Or a signed job.succeeded webhook
     end
-    App->>API: GET /v1/jobs/{id}/result
-    API-->>App: the file (a zip when there are several)
+    App->>API: GET /v1/jobs/ID/result
+    API-->>App: The file, or a zip of several
 ```
 
-A finished job looks like this:
+Small jobs finish inside the first request when you add `?wait=30`. A finished job looks like this:
 
 ```json
 {
