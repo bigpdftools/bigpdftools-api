@@ -27,7 +27,7 @@ def run(tool, path, params=None):
         )
     res.raise_for_status()
     job = res.json()
-    while job["status"] in ("queued", "running"):
+    while job["status"] in ("queued", "processing"):
         job = session.get(f"{API}/v1/jobs/{job['id']}", params={"wait": 30}).json()
     if job["status"] != "succeeded":
         sys.exit(f"Job {job['id']} failed: {job['error']['message']}")

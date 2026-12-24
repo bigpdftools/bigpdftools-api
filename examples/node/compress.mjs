@@ -24,7 +24,7 @@ form.append("files", new Blob([await readFile(input)], { type: "application/pdf"
 let job = await (await call("/v1/jobs?wait=60", { method: "POST", body: form })).json();
 
 // 2. Big files may still be running: keep waiting.
-while (job.status === "queued" || job.status === "running") {
+while (job.status === "queued" || job.status === "processing") {
   job = await (await call(`/v1/jobs/${job.id}?wait=30`)).json();
 }
 if (job.status !== "succeeded") throw new Error(`Job ${job.id} failed: ${job.error?.message}`);
