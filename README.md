@@ -20,7 +20,7 @@
 <p align="center">
   <b>The PDF engine behind <a href="https://bigpdftools.com">BigPDFTools</a>, as a REST API.</b><br>
   Send a file, choose a tool, get the result back. Merge, compress, convert Office files,<br>
-  OCR scanned pages in English, Hindi and more Indian languages, redact, protect and more.
+  OCR scanned pages in 123 languages, Hindi and other Indian languages included, redact, protect and more.
 </p>
 
 > [!NOTE]
@@ -275,7 +275,7 @@ Plain HTTP, no SDK needed. Each reads `BIGPDF_API_KEY` from the environment.
 | [`examples/node/compress.mjs`](examples/node/compress.mjs) | Compress a PDF to a target size, waiting for long jobs (Node.js 18+, no packages) |
 | [`examples/python/ocr.py`](examples/python/ocr.py) | Make a scanned Hindi PDF searchable, then read its text back (Python, `requests`) |
 
-Official SDKs for **Node.js**, **Python** and **PHP** will be published when the API opens.
+Official SDKs for **Node.js**, **Python**, **PHP**, **Java** and **.NET** are on the way. Until they are published, any HTTP client works.
 
 ## Plans
 
@@ -305,7 +305,7 @@ One successful job. Failed jobs are not billed.
 <details>
 <summary><b>Which languages does OCR support?</b></summary>
 
-English and Hindi, and English together with Bengali, Marathi, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu, Assamese, Nepali or Sanskrit. Pass the code in `language`, for example `"eng+hin"` or `"eng+tam"`. The exact list is in the schema at `GET /v1/tools/ocr-pdf`.
+123 languages. English and Hindi; English together with Bengali, Marathi, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu, Assamese, Nepali or Sanskrit; and 108 world languages such as Arabic, Chinese, Japanese and Spanish, each read on its own. Pass the code in `language`, for example `"eng+hin"`, `"eng+tam"` or `"spa"`. See the [full list](https://developer.bigpdftools.com/docs/ocr-languages).
 </details>
 
 <details>
